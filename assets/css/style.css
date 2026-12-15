@@ -220,8 +220,8 @@ header.site {
   grid-template-columns: 1fr auto;
   align-items: baseline;
   column-gap: 20px;
-  padding: 22px 0 0;
-  border-bottom: 0;
+  padding: 22px 0 12px;
+  border-bottom: 2px solid var(--ink);
 }
 
 .monogram {
@@ -233,15 +233,6 @@ header.site {
   border: 0;
 }
 .monogram:hover { color: var(--green); text-decoration: none; }
-
-.bar-note {
-  font-family: var(--mono);
-  font-size: .62rem;
-  letter-spacing: .11em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-align: right;
-}
 
 /* Rule-end ticks: two short downward marks under the header rule and two
    upward ones over the footer rule. They read as the sheet's frame ends,
@@ -264,16 +255,8 @@ footer .doc::after { right: 0; top: 0; }
   flex-wrap: wrap;
   align-items: baseline;
   gap: 8px 26px;
-  margin-top: 34px;
-  padding: 13px 0 14px;
-  border-top: 2px solid var(--ink);
-  border-bottom: 1px solid var(--rule);
-}
-
-/* The contents strip is the header's second row, not a page element. */
-.bar > .contents {
-  grid-column: 1 / -1;
-  margin-top: 18px;
+  margin: 0;
+  padding: 0;
 }
 
 .sheet {
@@ -376,6 +359,7 @@ footer .doc::after { right: 0; top: 0; }
 .masthead-figure picture { display: contents; }
 
 .masthead-figure img {
+  display: block;
   width: 100%;
   height: auto;
   object-fit: contain;
@@ -411,7 +395,7 @@ footer .doc::after { right: 0; top: 0; }
 
 .section h2 {
   color: var(--ink);
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.2;
@@ -445,7 +429,7 @@ footer .doc::after { right: 0; top: 0; }
 .strand h3 {
   color: var(--ink);
   border-bottom: 0;
-  font-size: 1.13rem;
+  font-size: 1.19rem;
   font-weight: 600;
   letter-spacing: -0.012em;
   margin: 0 0 5px;
@@ -457,7 +441,8 @@ footer .doc::after { right: 0; top: 0; }
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 16px;
+  gap: 4px 18px;
+  padding: 6px 0;
   margin: 0;
   font-family: var(--mono);
   font-size: .68rem;
@@ -498,21 +483,43 @@ footer .doc::after { right: 0; top: 0; }
 /* the LTD frames are 384px wide: never upscale them */
 .plate--native { max-width: 384px; }
 
+/* Thermal before/after: two frames share one frame and one caption. */
+.plate--beforeafter { max-width: 466px; }
+.plate--beforeafter .ba-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  border: 1px solid var(--rule-strong);
+  background: var(--rule-strong);
+}
+.plate--beforeafter .ba-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 0;
+}
+
 .single figcaption,
 .plate figcaption,
 .masthead-figure figcaption {
-  font-family: var(--mono);
-  font-size: .67rem;
-  line-height: 1.55;
-  letter-spacing: .015em;
+  font-family: var(--serif);
+  font-size: .8125rem;
+  line-height: 1.45;
+  letter-spacing: 0;
   color: var(--muted);
   margin-top: 8px;
 }
 .fign {
+  display: block;
+  font-family: var(--mono);
+  font-size: .64rem;
+  text-transform: uppercase;
   color: var(--green);
   font-weight: 600;
-  margin-right: .35em;
   letter-spacing: .06em;
+  margin: 0 0 3px;
 }
 
 .ruled {
@@ -613,10 +620,12 @@ footer .doc::after { right: 0; top: 0; }
   }
   .rail b { display: block; margin: 0 0 3px; }
 
+  /* 1180-1299: the figures column is too narrow for plates, so figures
+     sit under the prose in the prose column; >=1300 moves them right. */
   .figures {
-    grid-row: 1;
-    grid-column: 2;
-    margin-top: 0;
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 22px;
   }
 
   /* lists and the intro line stay in the prose column */
@@ -651,19 +660,22 @@ footer .doc::after { right: 0; top: 0; }
   .masthead-figure {
     grid-column: 2;
     grid-row: 1 / span 4;   /* level with the name/portrait, down to the lede */
-    align-self: stretch;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
+    align-self: start;
     max-width: none;
     margin: 0;
   }
 
+  /* Fixed 1:1 frame: D3A-slim.jpg is 580x580, so the photo fills it without
+     cropping and the frame no longer follows the lede's height. */
   .masthead-figure img {
-    flex: 1 1 auto;
-    min-height: 0;
-    aspect-ratio: auto;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
+  }
+
+  .figures {
+    grid-row: 1;
+    grid-column: 2;
+    margin-top: 0;
   }
 
   /* Side by side once the figures column is wide enough for a readable
@@ -676,18 +688,15 @@ footer .doc::after { right: 0; top: 0; }
    ========================================================================== */
 @media screen and (max-width: 699px) {
   .doc { max-width: none; padding: 0 22px; }
-  .bar::before, .bar::after, .bar-note { display: none; }
+  .bar::before, .bar::after { display: none; }
   .masthead { padding-top: 26px; }
   .masthead .kicker { margin-bottom: 12px; }
   .mh-id { gap: 16px; }
-  .rail { display: none; }
   .contents { gap: 8px 18px; }
   .colophon-links { margin-left: 0; }
 }
 
 @media screen and (max-width: 559px) {
-  main.doc { font-size: 1.03125rem; }
-  .lede { font-size: 1.05rem; }
   .ruled li { gap: 0 10px; }
 }
 
@@ -1000,7 +1009,7 @@ dialog.modal::backdrop {
   /* CV body text */
   --muted: #59636e;
   /* dates, previews, captions */
-  --muted-2: var(--accent);
+  --muted-2: var(--muted);
   /* icons */
   --accent: #2f6b4f;
   /* muted dark green  links + timeline */
@@ -1095,7 +1104,7 @@ main.wrap:has(> .cv-paper) {
   grid-template-columns: minmax(0, 1.75fr) minmax(180px, .85fr);
 }
 
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 959px) {
   .cv-layout {
     grid-template-columns: 1fr;
   }
@@ -1230,6 +1239,17 @@ main.wrap:has(> .cv-paper) {
   margin: 0 4px -5px;
 }
 
+/* Below the two-column minimum the preview is the only text, so show it whole. */
+@media screen and (max-width: 959px) {
+  .cv-entry-preview,
+  .cv-list--timeline .cv-entry-preview {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+    margin-bottom: 0;
+  }
+}
+
 .cv-intro {
   margin: 0;
   color: var(--fg);
@@ -1248,8 +1268,8 @@ main.wrap:has(> .cv-paper) {
   border-radius: 50%;
   background: var(--bg);
   /* grey fill for past roles */
-  border: 2px solid var(--accent);
-  /* green ring on every dot */
+  border: 2px solid var(--border-strong);
+  /* grey ring; only the current entry turns green */
   box-shadow: none;
   z-index: 1;
   print-color-adjust: exact;
@@ -1264,15 +1284,16 @@ main.wrap:has(> .cv-paper) {
   bottom: -6px;
   /* bridge the 6px .cv-list grid gap so segments meet as one continuous line */
   width: 2px;
-  background: var(--accent);
+  background: var(--border-strong);
   z-index: 0;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
 
-/* First entry is the current role / newest project: light green fill marks "now" */
+/* First entry is the current role / newest project: green ring + fill marks "now" */
 .cv-list--timeline .cv-list-item:first-child::before {
   background: #a9d5b8;
+  border-color: var(--accent);
 }
 
 .cv-list--timeline .cv-list-item:first-child::after {
@@ -1285,15 +1306,15 @@ main.wrap:has(> .cv-paper) {
   bottom: -2px;
   height: auto;
   background:
-    linear-gradient(var(--accent), var(--accent)) top left / 2px 16px no-repeat,
-    repeating-linear-gradient(to bottom, var(--accent) 0 2px, transparent 2px 5px) bottom left / 2px calc(100% - 24px) no-repeat;
+    linear-gradient(var(--border-strong), var(--border-strong)) top left / 2px 16px no-repeat,
+    repeating-linear-gradient(to bottom, var(--border-strong) 0 2px, transparent 2px 5px) bottom left / 2px calc(100% - 24px) no-repeat;
 }
 
 /* Single-entry list: no solid stub above, dotted tail only below the dot. */
 .cv-list--timeline .cv-list-item:first-child:last-child::after {
   top: 16px;
   background:
-    repeating-linear-gradient(to bottom, var(--accent) 0 2px, transparent 2px 5px) top left / 2px 100% no-repeat;
+    repeating-linear-gradient(to bottom, var(--border-strong) 0 2px, transparent 2px 5px) top left / 2px 100% no-repeat;
 }
 
 /* Right sidebar (skills, education). Sidebar below main on narrow sheets. */
@@ -1303,7 +1324,7 @@ main.wrap:has(> .cv-paper) {
   min-width: 0;
 }
 
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 959px) {
   .cv-side {
     border-left: none;
     border-top: 1px solid var(--border);
@@ -1323,7 +1344,7 @@ main.wrap:has(> .cv-paper) {
   font-weight: 700;
   letter-spacing: .02em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--fg);
   margin: 0 0 2px;
 }
 

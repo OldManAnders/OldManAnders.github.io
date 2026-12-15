@@ -51,12 +51,12 @@
 
     <figure class="masthead-figure">
       <picture>
-        <!-- wide: the plate sits in the right column, cropped to the masthead height -->
+        <!-- wide: square plate in its own column, fixed 1:1 frame -->
         <source srcset="assets/img/D3A-slim.jpg" media="screen and (min-width: 1300px)">
         <!-- narrow/mobile (and print): native 2:1 plate stacked under the lede -->
-        <img src="assets/img/D3A.jpg" alt="Anders Skaarup Johansen giving the opening talk at the D3A workshop." width="947" height="387" loading="lazy">
+        <img src="assets/img/D3A.jpg" alt="Anders Skaarup Johansen giving the opening talk at the D3A workshop." width="947" height="387" fetchpriority="high">
       </picture>
-      <figcaption><span class="fign">D3A Conference, 2026</span><br>Giving the opening talk at the D3A workshop "Tools and methods for operationalizing the AI-Act in research and industry".</figcaption>
+      <figcaption><span class="fign">D3A Conference, 2026</span> Giving the opening talk at the D3A workshop "Tools and methods for operationalizing the AI-Act in research and industry".</figcaption>
     </figure>
   </div>
 
@@ -81,7 +81,7 @@
       <div class="figures">
         <figure class="single">
           <img src="assets/img/rect1.png" alt="A mock Python snippet: a Model is wrapped with Responsible.wrap(), made responsible, then passed to Deploy()." loading="lazy" width="913" height="389">
-          <figcaption><span class="fign">A hopeful solution to the problem of developing responsible AI</span><br> An intentionally oversimplified interface: a model is wrapped, made responsible, and deployed. It suggests the information a system should report about its context and intended purpose, and why a wrapper cannot supply it.<br><i>Note: a simple python package will never solve this</i></figcaption>
+          <figcaption><span class="fign">A hopeful solution to the problem of developing responsible AI</span> An intentionally oversimplified interface: a model is wrapped, made responsible, and deployed. It suggests the information a system should report about its context and intended purpose, and why a wrapper cannot supply it.<br><i>Note: a simple python package will never solve this</i></figcaption>
         </figure>
       </div>
 
@@ -101,11 +101,11 @@
       <div class="figures figures--pair">
         <figure class="plate">
           <img src="assets/img/lotus-im1.jpg" alt="A steel deployment frame, thick with algae and shellfish, standing on a wet dock after recovery." loading="lazy" width="1066" height="853">
-          <figcaption><span class="fign">LOTUS-PTO Camera rig</span><br> Autonomous tracking of real-world biofouling. Still operational after 135 days in the ocean.</figcaption>
+          <figcaption><span class="fign">LOTUS-PTO Camera rig</span> Autonomous tracking of real-world biofouling. Still operational after 135 days in the ocean.</figcaption>
         </figure>
         <figure class="plate">
           <img src="assets/img/lotus-im3.png" alt="A picture of the submerged elements seen from the camera during deployment" loading="lazy" width="800" height="640">
-          <figcaption><span class="fign">In-situ image capture</span><br> Continuous acquisition of high-resolution images of several submerged samples.</figcaption>
+          <figcaption><span class="fign">In-situ image capture</span> Continuous acquisition of high-resolution images of several submerged samples.</figcaption>
         </figure>
       </div>
     </article>
@@ -117,14 +117,13 @@
         </p>
       </div>
 
-      <div class="figures figures--pair">
-        <figure class="plate">
-          <img src="assets/img/ltd-im3.jpg" alt="A frame from the LTD thermal dataset" loading="lazy" width="384" height="288">
-          <figcaption><span class="fign">Long-Term Thermal Drift</span><br> A dataset designed to evaluate how well models perform during long-term deployments.</figcaption>
-        </figure>
-        <figure class="plate">
-          <img src="assets/img/ltd-im2.jpg" alt="A thermal frame of the same harbour scene under different conditions." loading="lazy" width="384" height="288">
-          <figcaption><span class="fign">Same scene, different day</span><br> In many climates, thermal object detectors need to be robust to drastic changes in visual appearance.</figcaption>
+      <div class="figures">
+        <figure class="plate plate--beforeafter">
+          <div class="ba-pair">
+            <img src="assets/img/ltd-im3.jpg" alt="A frame from the LTD thermal dataset" loading="lazy" width="384" height="288">
+            <img src="assets/img/ltd-im2.jpg" alt="A thermal frame of the same harbour scene under different conditions." loading="lazy" width="384" height="288">
+          </div>
+          <figcaption><span class="fign">Long-Term Thermal Drift</span> Same scene, different season. Thermal appearance drifts as weather and time of day change, which is exactly what the dataset measures.</figcaption>
         </figure>
       </div>
     </article>
