@@ -19,7 +19,6 @@
 <header class="site">
   <div class="doc bar">
     <a class="monogram" href="index.html" aria-label="ASJ — home">ASJ</a>
-    <span class="bar-note">Just trying to make machines that make a positive difference</span>
     <nav class="contents" aria-label="Sheets">
       <a class="sheet" href="index.html" aria-current="page">About</a>
       <a class="sheet" href="cv.html">CV</a>
@@ -47,11 +46,7 @@
     </p>
 
     <p class="lede">
-      I'm a computer vision researcher and a hobbyist tinkerer, who likes to figure out how things work, and use that to build something new. 
-      I've spent most of my career in academia, working on computer-vision systems, particularly object-centric tasks. 
-      The more time i spend the more i realise that many benchmarks and evaluation practices do not align that well with the real-world. 
-      So i have found myself drifting more into questioning how we evaluate and implement systems in a manner where we can actually measure if they do what they promise, 
-      and figure out how we can assure that they do it in a way that has atleast some degree of allignment with our human values.
+      I'm a computer vision researcher and a hobbyist tinkerer, who likes to figure out how things work and then use that knowledge to build something new. My research has focused on how state-of-the-art computer vision systems perform outside the lab, where the input is noisy and full of artefacts. Working out what signal can be captured from that data, and what changes would help isolate it, has led me to long-term deployments of vision systems in the wild and to evaluation methods that measure how well a system aligns with human values. I care more about whether a system works as intended when conditions change than about a small gain on a benchmark.
     </p>
 
     <figure class="masthead-figure">
@@ -61,21 +56,19 @@
         <!-- narrow/mobile (and print): native 2:1 plate stacked under the lede -->
         <img src="assets/img/D3A.jpg" alt="Anders Skaarup Johansen giving the opening talk at the D3A workshop." width="947" height="387" loading="lazy">
       </picture>
-      <figcaption><span class="fign">Talk at Danish Digitalization, Data Science and AI Conference</span><br>Giving the opening talk at the D3A workshop named "Tools and methods for operationalizing the AI-Act in research and industry" which focused on how to adhere and implement the AI-Act in practice.</figcaption>
+      <figcaption><span class="fign">D3A Conference, 2026</span><br>Giving the opening talk at the D3A workshop "Tools and methods for operationalizing the AI-Act in research and industry".</figcaption>
     </figure>
   </div>
 
   <!-- ===================== 01 My Work ===================== -->
   <section class="section" aria-labelledby="work">
-    <p class="rail"><b>My Work</b>Research Efforts</p>
-    <h2 id="work">What my research currently focuses on</h2>
+    <p class="rail"><b>Research</b></p>
+    <h2 id="work">What I work on</h2>
     <article class="strand">
       <div class="strand-text">
         <h3>Computing 'responsible AI'</h3>
         <p>
-          Most of my work as a postdoc has been on the Responsible AI for Value Creation (REPAI) project, where i worked on developing robust thermal object-detection algorithms for long-term deployments for harborfront safety, 
-          and the implementation of patients and healthcare workers in the eldercare industry. My work continued at CAISA, however focusing more on the high-level evaluation and compliance level, 
-          with evaluation practices and performance assessment, while contributing as a national expert to development of technical standards to support the AI-Act (JTC21).
+          Most of my postdoc work has been on the Responsible AI for Value Creation (REPAI) project, developing robust thermal object-detection algorithms for long-term harbourfront deployments. The project also included an eldercare track, which became AI literacy courses and workshops for care staff. At CAISA my work moved up a level, to evaluation practice and performance assessment, and I contribute as a national expert to the technical standards supporting the AI Act (JTC 21).
         </p>
         <p class="links">
           <a href="https://caisa.dk/en" target="_blank" rel="noopener">CAISA</a>
@@ -88,8 +81,7 @@
       <div class="figures">
         <figure class="single">
           <img src="assets/img/rect1.png" alt="A mock Python snippet: a Model is wrapped with Responsible.wrap(), made responsible, then passed to Deploy()." loading="lazy" width="913" height="389">
-          <figcaption><span class="fign">A hopeful solution to the problem of developing responsible AI</span><br> An oversimplified interface that illustrates that models should be built responsibly, 
-          and report information that is context informed and ensure alignment with the systems intended purpose.<br><i>Note: a simple python package will never solve this</i></figcaption>
+          <figcaption><span class="fign">A hopeful solution to the problem of developing responsible AI</span><br> An intentionally oversimplified interface: a model is wrapped, made responsible, and deployed. It suggests the information a system should report about its context and intended purpose, and why a wrapper cannot supply it.<br><i>Note: a simple python package will never solve this</i></figcaption>
         </figure>
       </div>
 
@@ -97,9 +89,7 @@
     <article class="strand">
       <div class="strand-text">
         <h3>Long-term image acquisition in marine environments</h3>
-        <p>Developing the hardware/software stack for continous capture of high-resolution images of laser-engraved steel, to track and analyse the growth patterns of biofouling.
-          With operational robustness being the primary focus, ensuring that loss of power or connection between hardware and server doesn't result in the collapse of the data-acquisition loop.
-          While 100% uptime is a dream in hazardous environments, effective recovery and data processing/storage can allow you to minimize the impact of data corruption or operational distruptions.
+        <p>I develop the hardware and software stack for continuous capture of high-resolution images of laser-engraved steel, tracking the growth patterns of biofouling. Operational robustness is the primary focus: losing power, or the connection between hardware and server, must not collapse the data-acquisition loop. 100% uptime is a dream in hazardous environments, but effective recovery and careful processing and storage limit the damage from corruption or disruption.
         </p>
         <p class="links">
           <a href="https://lotus-pto.eu/" target="_blank" rel="noopener">LOTUS-PTO Project</a>
@@ -115,7 +105,7 @@
         </figure>
         <figure class="plate">
           <img src="assets/img/lotus-im3.png" alt="A picture of the submerged elements seen from the camera during deployment" loading="lazy" width="800" height="640">
-          <figcaption><span class="fign">In-situ image capture</span><br> Continous acquisition of high-resolution images of several submerged samples.</figcaption>
+          <figcaption><span class="fign">In-situ image capture</span><br> Continuous acquisition of high-resolution images of several submerged samples.</figcaption>
         </figure>
       </div>
     </article>
@@ -123,21 +113,18 @@
     <article class="strand">
       <div class="strand-text">
         <h3>Evaluation of long-term thermal drift</h3>
-        <p>Part of the continued work on this is focused on organising challenges, competitions and benchmarks around long-term thermal imaging, 
-          from ChaLearn LAP and RTIOD on Codabench to the LTDv2 dataset both have been run on. The goal remains the same: 
-          promote work on robustness that can handle the drastic changes in visual appearance across time. 
-          When your image effectively inverts overnight, in a slow gradual manner, fitting to a mean representation of an object is no longer an option.
+        <p>Part of this work goes into organising challenges, competitions and benchmarks on long-term thermal imaging: ChaLearn LAP and RTIOD on Codabench, both run on the LTDv2 dataset. ChaLearn LAP evaluated general performance with a monthly evaluator, while RTIOD ranked models on month-to-month consistency. The goal throughout is the same: to promote work on robustness that can handle the drastic changes in visual appearance over time. When an image effectively inverts overnight, slowly and gradually, fitting to a mean representation of an object is no longer an option.
         </p>
       </div>
 
       <div class="figures figures--pair">
         <figure class="plate">
           <img src="assets/img/ltd-im3.jpg" alt="A frame from the LTD thermal dataset" loading="lazy" width="384" height="288">
-          <figcaption><span class="fign">Longterm Thermal Drift</span><br> A dataset designed to evaluate how well models perform during long-term deployments.</figcaption>
+          <figcaption><span class="fign">Long-Term Thermal Drift</span><br> A dataset designed to evaluate how well models perform during long-term deployments.</figcaption>
         </figure>
         <figure class="plate">
           <img src="assets/img/ltd-im2.jpg" alt="A thermal frame of the same harbour scene under different conditions." loading="lazy" width="384" height="288">
-          <figcaption><span class="fign">Same scene, different day</span><br> In many climates, thermal object detectors need to robust to a drastic change in visual apperance</figcaption>
+          <figcaption><span class="fign">Same scene, different day</span><br> In many climates, thermal object detectors need to be robust to drastic changes in visual appearance.</figcaption>
         </figure>
       </div>
     </article>
@@ -145,9 +132,9 @@
 
   <!-- ===================== 02 Datasets ===================== -->
   <section class="section" aria-labelledby="data">
-    <p class="rail"><b>Data</b>Ready for download</p>
+    <p class="rail"><b>Data</b></p>
 
-    <h2 id="data">Datasets &amp; benchmarks</h2>
+    <h2 id="data">Datasets and benchmarks</h2>
     <p class="section-intro">Long-term data, released so that degradation gets measured rather than assumed.</p>
 
     <ul class="ruled section-list">
@@ -176,25 +163,25 @@
 
   <!-- ===================== 03 Off the clock ===================== -->
   <section class="section" aria-labelledby="off">
-    <p class="rail"><b>After Hours</b>What i do for fun</p>
+    <p class="rail"><b>After hours</b></p>
 
-    <h2 id="off">Interests and Hobbies</h2>
-    <p class="section-intro">Sometimes it is nice to just get your hands into something that is way more practical and has direct impact on ones own life.</p>
+    <h2 id="off">Interests and hobbies</h2>
+    <p class="section-intro">Sometimes it is good to work on something practical, with a direct effect on my own life.</p>
 
     <ul class="ruled ruled--stacked section-list">
-      <li><b class="name">3D printing</b><span class="note">Functional prints, tools and an unhealthy gridfinity obsession.</span></li>
-      <li><b class="name">Homelab</b><span class="note">A Proxmox host running an array of selfhosted services, and compute.</span></li>
-      <li><b class="name">Electronics</b><span class="note">Microcontrollers, sensors, and hardware to fix previously non-existent problems</span></li>
+      <li><b class="name">3D printing</b><span class="note">Functional prints, tools and an unhealthy Gridfinity obsession.</span></li>
+      <li><b class="name">Homelab</b><span class="note">A Proxmox host running an array of self-hosted services, and compute.</span></li>
+      <li><b class="name">Electronics</b><span class="note">Microcontrollers, sensors, and hardware to fix previously non-existent problems.</span></li>
       <li><b class="name">Diving</b><span class="note">Sometimes you just want to dive into the wild and be chased by a triggerfish.</span></li>
-      <li><b class="name">Amateur Photography</b><span class="note">After years of analysing images, it was about time i learn how to take a good one.</span></li>
+      <li><b class="name">Amateur Photography</b><span class="note">After years of analysing images, it was about time I learned to take a good one.</span></li>
     </ul>
   </section>
 
   <!-- ===================== 04 Activity ===================== -->
   <section class="section" aria-labelledby="activity">
-    <p class="rail"><b>Github</b>Trying to commit to something</p>
+    <p class="rail"><b>GitHub</b></p>
 
-    <h2 id="activity">Activity</h2>
+    <h2 id="activity">GitHub activity</h2>
     <div id="contributions" class="section-wide">
       <p class="strip-note">Loading public commit history from GitHub…</p>
     </div>
