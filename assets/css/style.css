@@ -165,6 +165,7 @@ a:focus-visible, button:focus-visible {
 }
 
 main.doc {
+  padding-top: 0.5em;
   padding-bottom: 46px;
   font-family: var(--serif);
   font-size: 1.0625rem;
@@ -572,6 +573,12 @@ footer .doc::after { right: 0; top: 0; }
     max-width: 1340px;                  /* band + prose + gap + figures + pad */
     width: calc(100% - 40px);           /* keeps an outer margin on 1366-wide screens */
     padding-left: calc(var(--pad) + var(--rail));
+  }
+
+  /* The header bar spans the whole sheet, rail included, so its rule and
+     its two ends sit symmetrically about the page centre. */
+  header.site .doc {
+    padding-left: var(--pad);
   }
 
   .bar::before, .bar::after,
@@ -1041,6 +1048,10 @@ main.wrap:has(> .cv-paper) {
   max-width: calc(210mm + 48px);
 }
 
+main.wrap {
+  padding-top: 0.5em;
+}
+
 /* Banner: picture on the right, name + title + pills centred against it */
 .cv-paper .cv-header {
   display: flex;
@@ -1431,7 +1442,7 @@ main.wrap:has(> .cv-paper) {
 
 /* --------  9. Footer  colophon at the end of the sheet   --------*/
 footer {
-  margin-top: 0;
+  margin-top: 0.5em;
   padding: 0 0 44px;
 }
 
