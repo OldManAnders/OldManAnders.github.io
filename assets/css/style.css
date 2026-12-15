@@ -197,16 +197,6 @@ main.doc p { text-wrap: pretty; }
   text-decoration: none;
 }
 
-.kicker {
-  font-family: var(--mono);
-  font-size: .66rem;
-  font-weight: 500;
-  letter-spacing: .13em;
-  text-transform: uppercase;
-  color: var(--green);
-  margin: 0;
-}
-
 /* --------  3. Site shell  header bar, contents strip   --------*/
 /* The identity row and sheet switcher stay pinned together. */
 header.site {
@@ -273,7 +263,6 @@ footer .doc::after { right: 0; top: 0; }
   padding-bottom: 2px;
   border-bottom: 2px solid transparent;
 }
-.sheet .sn { color: var(--green); font-weight: 500; }
 .sheet:hover {
   color: var(--ink);
   border-bottom-color: var(--rule-strong);
@@ -285,10 +274,8 @@ footer .doc::after { right: 0; top: 0; }
   border-bottom-color: var(--green);
 }
 
-/* --------  4. Masthead  kicker, portrait, name, role, meta, lede, plate   --------*/
+/* --------  4. Masthead  portrait, name, role, meta, lede, plate   --------*/
 .masthead { padding: 0.5em 0 8px; }
-
-.masthead .kicker { margin-bottom: 18px; }
 
 .mh-id {
   display: flex;
@@ -481,9 +468,6 @@ footer .doc::after { right: 0; top: 0; }
   background: var(--paper-2);
 }
 
-/* the LTD frames are 384px wide: never upscale them */
-.plate--native { max-width: 384px; }
-
 /* Thermal before/after: two frames share one frame and one caption. */
 .plate--beforeafter { max-width: 466px; }
 .plate--beforeafter .ba-pair {
@@ -559,7 +543,7 @@ footer .doc::after { right: 0; top: 0; }
 
 /* ==========================================================================
    700-1179: one column, 660px, no margin band. The rail becomes an inline
-   kicker above its heading, the plate pair goes side by side.
+   label above its heading, the plate pair goes side by side.
    ========================================================================== */
 @media screen and (min-width: 700px) and (max-width: 1179px) {
   .figures--pair { grid-template-columns: 1fr 1fr; }
@@ -653,7 +637,6 @@ footer .doc::after { right: 0; top: 0; }
     align-items: start;
   }
 
-  .masthead .kicker { grid-column: 1 / -1; }
   .mh-id { grid-column: 1; }
   .role { grid-column: 1; }
   .masthead-meta { grid-column: 1; }
@@ -697,7 +680,6 @@ footer .doc::after { right: 0; top: 0; }
   .doc { max-width: none; padding: 0 22px; }
   .bar::before, .bar::after { display: none; }
   .masthead { padding-top: 26px; }
-  .masthead .kicker { margin-bottom: 12px; }
   .mh-id { gap: 16px; }
   .contents { gap: 8px 18px; }
   .colophon-links { margin-left: 0; }
@@ -747,23 +729,7 @@ footer .doc::after { right: 0; top: 0; }
   flex: 0 0 auto;
 }
 
-/* Personal site link directly under the role in the CV banner */
-.cv-site {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 2px;
-  font-size: .82rem;
-  color: var(--muted-2);
-}
-.cv-site i {
-  font-size: .72rem;
-}
-.cv-site:hover {
-  color: var(--accent);
-}
-
-/* Expand / Collapse buttons above the CV sections */
+/* CV action row above the sheet: datasheet chrome, not filled buttons */
 .toolbar {
   display: flex;
   gap: 8px;
@@ -772,28 +738,30 @@ footer .doc::after { right: 0; top: 0; }
   margin: 18px 0 14px;
 }
 
-.toolbar button, .toolbar a {
+.toolbar button,
+.toolbar a {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--accent);
-  background: var(--accent);
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
   cursor: pointer;
-  font: inherit;
-  font-size: .88rem;
-  font-weight: 600;
-  color: var(--bg);
-  box-shadow: 0 1px 2px rgba(0,0,0,.3);
-  transition: .15s;
+  font-family: var(--mono);
+  font-size: .66rem;
+  font-weight: 500;
+  letter-spacing: .09em;
+  text-transform: uppercase;
 }
 
-.toolbar button:hover, .toolbar a:hover {
-  background: #caa9fa;
-  color: var(--bg);
-  border-color: #caa9fa;
-  transform: translateY(-1px);
+.toolbar button:hover,
+.toolbar a:hover {
+  background: var(--paper-2);
+  border-color: var(--green);
+  color: var(--green);
   text-decoration: none;
 }
 
@@ -1476,14 +1444,6 @@ footer .doc {
 
 .colophon-links { margin-left: auto; }
 
-.colophon-note {
-  margin: 12px 0 0;
-  font-family: var(--mono);
-  font-size: .64rem;
-  letter-spacing: .06em;
-  color: var(--muted);
-}
-
 .colophon a {
   color: var(--muted);
   border-bottom: 1px solid var(--rule);
@@ -1548,32 +1508,6 @@ footer .doc {
   color: var(--muted);
 }
 
-/* --------  9.6 CV action row  datasheet chrome, not a filled button   --------*/
-.toolbar button,
-.toolbar a {
-  gap: 6px;
-  padding: 6px 10px;
-  border: 1px solid var(--rule-strong);
-  border-radius: 2px;
-  background: none;
-  box-shadow: none;
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: .66rem;
-  font-weight: 500;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-}
-
-.toolbar button:hover,
-.toolbar a:hover {
-  background: var(--paper-2);
-  border-color: var(--green);
-  color: var(--green);
-  transform: none;
-  text-decoration: none;
-}
-
 /* --------  10. Print overrides  identical to the screen, minus the interactivity   --------*/
 @media print {
   @page {
@@ -1592,10 +1526,6 @@ footer .doc {
   .wrap, main.wrap:has(> .cv-paper) {
     max-width: none;
     padding: 0;
-  }
-  .about {
-    padding: 0;
-    border: none;
   }
   /* Drop the screen shadow, keep everything else: paper IS the sheet */
   .cv-paper {
