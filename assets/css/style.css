@@ -1237,6 +1237,11 @@ main.wrap {
   line-height: 1.35;
 }
 
+.cv-scholar {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
 .cv-list--timeline .cv-list-item::before {
   content: "";
   position: absolute;
