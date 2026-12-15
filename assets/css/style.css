@@ -1397,106 +1397,15 @@ main.wrap:has(> .cv-paper) {
   font-style: italic;
 }
 
-/* --------  8.5 Split sheets  publications, talks, media  --------*/
-/* Extra A4 sheets stacked under the CV: a visible gap between them on screen,
-   each one forced onto a fresh physical page when printed. They reuse the
-   .cv-paper tokens, so the light "paper" theme applies unchanged. */
+/* --------  8.5 CV sheet  page spacing  --------*/
+/* The A4 sheet on cv.html: a visible gap between stacked sheets on screen,
+   each one forced onto a fresh physical page when printed. */
 .cv-paper {
   scroll-margin-top: 72px; /* keep anchored sheet titles clear of the sticky header */
 }
 
 .cv-paper + .cv-paper {
   margin-top: 26px;
-}
-
-.sheet-head {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding-bottom: 6px;
-  margin-bottom: 8px;
-  border-bottom: 1px solid var(--border);
-}
-
-.sheet-head h2 {
-  margin: 0;
-  font-size: 1.25rem;
-}
-
-.sheet-who {
-  margin-left: auto;
-  text-align: right;
-  font-size: .7rem;
-  line-height: 1.35;
-  color: var(--muted);
-}
-
-/* Group label inside a sheet: "Journal articles & reviews", "Invited talks" */
-.sheet-sub {
-  margin: 9px 0 3px;
-  font-size: .7rem;
-  font-weight: 700;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-  color: var(--accent);
-  break-after: avoid;
-}
-
-/* Numbered reference list. The counter lives on the sheet so the numbering
-   runs continuously across the groups instead of restarting per section. */
-#publications {
-  counter-reset: pub;
-}
-
-.pub-list {
-  margin: 0 0 2px;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 3px;
-}
-
-.pub-list li {
-  position: relative;
-  padding-left: 17px;
-  font-size: .72rem;
-  line-height: 1.34;
-  break-inside: avoid;
-}
-
-.pub-list li::before {
-  counter-increment: pub;
-  content: counter(pub) ".";
-  position: absolute;
-  left: 0;
-  top: 0;
-  font-size: .66rem;
-  font-weight: 700;
-  color: var(--muted);
-}
-
-/* Unnumbered variant: bullets for talks, media, funding */
-.pub-list--plain li::before {
-  counter-increment: none;
-  content: "\2013";
-  font-weight: 400;
-}
-
-.pub-list b {
-  font-weight: 700;
-}
-
-.pub-list .t {
-  font-weight: 600;
-}
-
-.pub-list .v {
-  color: var(--muted);
-}
-
-.pub-list .doi {
-  font-size: .66rem;
-  white-space: nowrap;
 }
 
 /* --------  9. Footer  colophon at the end of the sheet   --------*/
@@ -1725,15 +1634,6 @@ footer .doc {
     margin-top: 0;
     break-before: page;
     page-break-before: always;
-  }
-  .sheet-head {
-    margin-bottom: 6px;
-  }
-  .sheet-sub {
-    margin: 8px 0 2px;
-  }
-  .pub-list li {
-    font-size: 8.4pt;
   }
 
   /* Print-fit headroom: the first sheet must keep its header and body on the

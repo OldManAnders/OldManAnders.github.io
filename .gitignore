@@ -1,0 +1,7 @@
+# OS / editor noise
+Thumbs.db
+.DS_Store
+
+# Local tooling
+__pycache__/
+*.pyc
