@@ -54,6 +54,7 @@
 }
 
 :root {
+  /* Site palette: warm paper, CV green, ink type */
   --paper: #f6f3ec;
   --paper-2: #efeade;
   --ink: #1b1f23;
@@ -61,6 +62,21 @@
   --rule: #d9d3c4;
   --rule-strong: #b9b2a1;
   --green: #2f6b4f;
+  --white: #ffffff;
+  --selection: #e3e8dd;
+  --shadow-dialog: 0 18px 50px rgba(0,0,0,.45);
+  --backdrop: rgba(0,0,0,.55);
+  --shadow-sheet: 0 1px 3px rgba(0,0,0,.25);
+
+  /* CV tokens: sections 7-8.5 (pop-ups, CV sheet, split sheets). */
+  --cv-ink: var(--ink);
+  --cv-muted: #59636e;
+  --cv-accent: var(--green);
+  --cv-border: #d5d9de;
+  --cv-border-strong: #9aa4ad;
+  --cv-surface: #f3f4f6;
+  --cv-card: var(--white);
+  --cv-now: #a9d5b8;
 
   --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
@@ -71,16 +87,6 @@
   --text: 620px;   /* prose column, ~72 characters at 17px */
   --gap: 44px;     /* prose column -> figures column */
   --name: clamp(2.25rem, 5.4vw, 3.9rem);
-
-  /* Legacy token names: sections 6-8.5 (CV sheet, pop-ups, split sheets)
-     still use these, and .cv-paper re-defines them for the sheet itself. */
-  --fg: var(--ink);
-  --muted-2: var(--muted);
-  --accent: var(--green);
-  --border: var(--rule);
-  --border-strong: var(--rule-strong);
-  --bg: var(--paper-2);
-  --card: #ffffff;
   --max: 840px;
 }
 
@@ -105,7 +111,7 @@ body {
 }
 
 a {
-  color: var(--accent);
+  color: var(--green);
   text-decoration: none;
   text-underline-offset: 3px;
 }
@@ -122,7 +128,7 @@ i[class*="fa-"] {
 
 img { display: block; max-width: 100%; }
 
-::selection { background: #e3e8dd; color: var(--ink); }
+::selection { background: var(--selection); color: var(--ink); }
 
 a:focus-visible, button:focus-visible {
   outline: 2px solid var(--green);
@@ -207,23 +213,13 @@ header.site {
 }
 
 .bar {
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  column-gap: 20px;
+  gap: 8px 20px;
   padding: 22px 0 12px;
   border-bottom: 2px solid var(--ink);
 }
-
-.monogram {
-  font-family: var(--mono);
-  font-size: .88rem;
-  font-weight: 600;
-  letter-spacing: .22em;
-  color: var(--ink);
-  border: 0;
-}
-.monogram:hover { color: var(--green); text-decoration: none; }
 
 /* Rule-end ticks: two short downward marks under the header rule and two
    upward ones over the footer rule. They read as the sheet's frame ends,
@@ -357,11 +353,8 @@ footer .doc::after { right: 0; top: 0; }
 
 /* --------  5. Sections, strands, figures, ruled lists   --------*/
 .section {
-  --sec-pt: 26px;
   position: relative;
-  margin-top: 38px;
-  padding-top: var(--sec-pt);
-  border-top: 1px solid var(--rule);
+  margin-top: 0.5em;
 }
 
 /* Rail: a marginal note, right-aligned against the spine. Inline on
@@ -390,6 +383,8 @@ footer .doc::after { right: 0; top: 0; }
   /* 0.5em of the 17px body type (~8px). 0.5em on this 24px h2 would still
      resolve to 12px, so the gap is expressed in root units instead. */
   margin: 0 0 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
 }
 
 .section-intro {
@@ -400,23 +395,23 @@ footer .doc::after { right: 0; top: 0; }
 .strand {
   margin-top: 24px;
   padding-top: 22px;
-  border-top: 1px solid var(--rule);
 }
 
-/* First strand after a section heading: drop its top margin so the hairline
-   sits 0.5em under the heading, and keep the strand's own 0.5em padding to its
-   h3. Zero (not 0.5em) because at >=1180 the section is a grid, where adjacent
-   margins do not collapse and the h2's bottom margin already supplies the gap. */
+/* First strand after a section heading: the heading's own bottom rule is
+   the separator, so drop the strand's top margin and top padding. At
+   >=1180 the section is a grid, where adjacent margins do not collapse,
+   and the h2's bottom margin already supplies the gap. */
 .section > h2 + .strand {
   margin-top: 0;
-  padding-top: 0.5rem;
+  padding-top: 0;
 }
 
 /* Reset the CV-page heading defaults (bare h3 is muted with a rule) so the
    strand headings read as datasheet headings. */
 .strand h3 {
   color: var(--ink);
-  border-bottom: 0;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 4px;
   font-size: 1.19rem;
   font-weight: 600;
   letter-spacing: -0.012em;
@@ -518,8 +513,7 @@ footer .doc::after { right: 0; top: 0; }
   align-items: baseline;
   flex-wrap: wrap;
   gap: 2px 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--rule);
+  padding: 6px 0;
 }
 .ruled .name { font-size: 1rem; }
 .ruled .tag {
@@ -587,36 +581,39 @@ footer .doc::after { right: 0; top: 0; }
     column-gap: var(--gap);
   }
 
-  /* the hairline between strands spans the whole sheet, not just the prose */
+  /* the rule under the section heading spans the whole sheet, not just the prose */
   .strand { grid-column: 1 / -1; }
 
   /* the heading and intro stay in the prose column; auto-placement would
-     otherwise drop the intro into the figures column */
-  .section > h2,
+     otherwise drop the intro into the figures column. The heading spans the
+     sheet so its bottom rule matches the full-width strand rule below it. */
+  .section > h2 { grid-column: 1 / -1; }
   .section-intro { grid-column: 1; }
 
   /* the masthead's own rows stop at the prose column edge, so its hairlines
-     line up with every section rule below them */
+     line up with the prose column below */
   .mh-id,
   .masthead-meta,
   .lede { max-width: var(--text); }
 
   .rail {
     position: absolute;
-    top: calc(var(--sec-pt) + 4px);   /* first label line sits on the heading's cap line */
+    /* Centre the label on the first line of the h2: half the difference
+       between the heading box (1.75rem × 1.2) and the rail box. */
+    top: calc((1.75rem * 1.2 - 1.65em) / 2);
     right: calc(100% + 22px);
     width: 128px;
     margin: 0;
     text-align: right;
   }
-  .rail b { display: block; margin: 0 0 3px; }
+  .rail b { display: block; margin: 0; }
 
   /* 1180-1299: the figures column is too narrow for plates, so figures
      sit under the prose in the prose column; >=1300 moves them right. */
   .figures {
     grid-column: 1;
     grid-row: 2;
-    margin-top: 22px;
+    margin-top: 10px;
   }
 
   /* lists and the intro line stay in the prose column */
@@ -722,9 +719,11 @@ footer .doc::after { right: 0; top: 0; }
 }
 
 .cv-contact .pill {
+  display: inline-flex;
+  align-items: center;
   font-size: .87rem;
   padding: 0px 2px;
-  gap: 3px;
+  gap: 5px;
   white-space: nowrap;
   flex: 0 0 auto;
 }
@@ -774,15 +773,15 @@ dialog.modal {
   max-width: none;
   max-height: none;
   padding: 0;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--cv-border-strong);
   border-radius: 12px;
-  background: var(--card);
-  color: var(--fg);
-  box-shadow: 0 18px 50px rgba(0,0,0,.45);
+  background: var(--cv-card);
+  color: var(--cv-ink);
+  box-shadow: var(--shadow-dialog);
 }
 
 dialog.modal::backdrop {
-  background: rgba(0,0,0,.55);
+  background: var(--backdrop);
   backdrop-filter: blur(2px);
 }
 
@@ -804,7 +803,7 @@ dialog.modal::backdrop {
   gap: 12px;
   margin-bottom: 10px;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--cv-border);
 }
 
 .modal-head h3 {
@@ -815,7 +814,7 @@ dialog.modal::backdrop {
   border: 0;
   padding: 0;
   letter-spacing: -0.01em;
-  color: var(--fg);
+  color: var(--cv-ink);
 }
 
 .modal-close {
@@ -826,9 +825,9 @@ dialog.modal::backdrop {
   display: grid;
   place-items: center;
   border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--muted);
+  border: 1px solid var(--cv-border);
+  background: var(--cv-surface);
+  color: var(--cv-muted);
   font: inherit;
   font-size: 1.1rem;
   line-height: 1;
@@ -836,8 +835,8 @@ dialog.modal::backdrop {
 }
 
 .modal-close:hover {
-  border-color: var(--border-strong);
-  color: var(--fg);
+  border-color: var(--cv-border-strong);
+  color: var(--cv-ink);
 }
 
 /* Invisible button stretched over a CV entry: clicking anywhere in the entry
@@ -853,7 +852,7 @@ dialog.modal::backdrop {
 }
 
 .cv-entry-hit:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--cv-accent);
   outline-offset: -2px;
   border-radius: 8px;
 }
@@ -875,7 +874,7 @@ dialog.modal::backdrop {
   flex: 1 1 auto;
   min-height: 0;
   overflow: auto;
-  color: var(--fg);
+  color: var(--cv-ink);
   font-size: .94rem;
   line-height: 1.4;
 }
@@ -895,7 +894,7 @@ dialog.modal::backdrop {
   font-weight: 700;
   letter-spacing: .07em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--cv-accent);
 }
 
 .details-list {
@@ -906,7 +905,7 @@ dialog.modal::backdrop {
 }
 
 .details-list li::marker {
-  color: var(--accent);
+  color: var(--cv-accent);
 }
 
 /* Figures inside a pop-up. Default: full width. --contain: shrink to fit a
@@ -919,16 +918,16 @@ dialog.modal::backdrop {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--border);
+  border: 1px solid var(--cv-border);
   border-radius: 8px;
-  background: var(--bg);
+  background: var(--cv-surface);
 }
 
 .details-figure figcaption {
   margin-top: 5px;
   font-size: .76rem;
   line-height: 1.35;
-  color: var(--muted);
+  color: var(--cv-muted);
 }
 
 .details-figure--contain img {
@@ -965,39 +964,25 @@ dialog.modal::backdrop {
   font-weight: 650;
   padding: 3px 8px;
   border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--accent);
+  border: 1px solid var(--cv-border);
+  background: var(--cv-surface);
+  color: var(--cv-accent);
 }
 
 .details-links a:hover {
-  border-color: var(--border-strong);
+  border-color: var(--cv-border-strong);
   text-decoration: none;
 }
 
 /* --------  8. CV paper  the bordered "sheet" with two-column layout   --------*/
-/* Traditional CV palette (dark ink on white) so the on-screen sheet matches the   printed page. Overriding the tokens here re-themes every child rule that uses   var(--); the Dracula palette stays in effect everywhere outside the sheet. */
+/* The sheet and its pop-ups use the --cv-* tokens from :root; site chrome
+   outside them keeps the warm paper palette. */
 .cv-paper {
   --cv-pad: 1cm;
   /* sheet padding; the left-margin hint is placed relative to it */
-  --fg: #1b1f23;
-  /* CV body text */
-  --muted: #59636e;
-  /* dates, previews, captions */
-  --muted-2: var(--muted);
-  /* icons */
-  --accent: #2f6b4f;
-  /* muted dark green  links + timeline */
-  --border: #d5d9de;
-  --border-strong: #9aa4ad;
-  --bg: #f3f4f6;
-  /* inset surfaces: chips, open summary */
-  --card: #ffffff;
-  /* the sheet itself */
-  --shadow: 0 1px 2px rgba(20, 30, 25, .07);
-  color: var(--fg);
-  background: var(--card);
-  border: 1px solid var(--border-strong);
+  color: var(--cv-ink);
+  background: var(--cv-card);
+  border: 1px solid var(--cv-border-strong);
   border-radius: 0;
   width: 210mm;
   /* Full A4 when there is room; fluid full-width when there isn't. */
@@ -1006,7 +991,7 @@ dialog.modal::backdrop {
   min-height: 297mm;
   /* A4 tall: the sheet always fills a page, and grows if the content needs more */
   padding: var(--cv-pad);
-  box-shadow: 0 1px 3px rgba(0,0,0,.25);
+  box-shadow: var(--shadow-sheet);
   position: relative;
 }
 
@@ -1020,7 +1005,7 @@ main.wrap {
   padding-top: 0.5em;
 }
 
-/* Banner: picture on the right, name + title + pills centred against it */
+/* Banner: picture on the left, name + title + pills centred against it */
 .cv-paper .cv-header {
   display: flex;
   gap: 14px;
@@ -1028,7 +1013,7 @@ main.wrap {
   padding: 0 0 6px;
   /* the sheet's 1cm padding is the only top/side margin */
   margin-bottom: 8px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--cv-border);
 }
 
 .cv-header-main {
@@ -1042,8 +1027,8 @@ main.wrap {
   border-radius: 8px;
   object-fit: cover;
   /* crop without distortion */
-  border: 1px solid var(--fg);
-  background: var(--border);
+  border: 1px solid var(--cv-ink);
+  background: var(--cv-border);
 }
 
 .cv-paper .cv-avatar {
@@ -1061,7 +1046,7 @@ main.wrap {
    trip this breakpoint and stack the portrait above the name on paper. */
 @media screen and (max-width: 700px) {
   .cv-paper .cv-header {
-    flex-direction: column-reverse;
+    flex-direction: column;
     /* picture on top, text below on small screens */
     align-items: flex-start;
   }
@@ -1098,7 +1083,7 @@ main.wrap {
 .cv-main > section {
   padding-bottom: 4px;
   margin-bottom: 4px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--cv-border);
 }
 .cv-main > section:last-child {
   border-bottom: 0;
@@ -1135,7 +1120,7 @@ main.wrap {
 }
 
 .cv-list-item:has(.cv-entry-hit):hover {
-  background: var(--bg);
+  background: var(--cv-surface);
 }
 
 /* Margin note for the pop-ups: sits in the left margin, vertically centered on
@@ -1186,7 +1171,7 @@ main.wrap {
 
 /* Subtitle beside an entry title: where / with whom  muted, like the header */
 .cv-entry-sub {
-  color: var(--muted);
+  color: var(--cv-muted);
   font-weight: 500;
 }
 
@@ -1195,7 +1180,7 @@ main.wrap {
   align-items: center;
   font-size: .79rem;
   font-weight: 650;
-  color: var(--muted);
+  color: var(--cv-muted);
   white-space: nowrap;
 }
 
@@ -1205,7 +1190,7 @@ main.wrap {
 .cv-entry-preview {
   margin: 0 0 -5px;
   font-size: 0.82rem;
-  color: var(--fg);
+  color: var(--cv-ink);
   font-weight: 400;
   line-height: 1.35;
   display: -webkit-box;
@@ -1231,7 +1216,7 @@ main.wrap {
 
 .cv-intro {
   margin: 0;
-  color: var(--fg);
+  color: var(--cv-ink);
   font-size: .82rem;
   font-weight: 400;
   line-height: 1.35;
@@ -1239,20 +1224,22 @@ main.wrap {
 
 .cv-scholar {
   margin-top: 6px;
-  color: var(--muted);
+  color: var(--cv-muted);
 }
 
 .cv-list--timeline .cv-list-item::before {
   content: "";
   position: absolute;
-  left: 0;
+  /* border-box: 12px includes the 2px border, so left: 2px centres the dot
+     on the 2px line at left: 7px */
+  left: 2px;
   top: 10px;
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--bg);
+  background: var(--cv-surface);
   /* grey fill for past roles */
-  border: 2px solid var(--border-strong);
+  border: 2px solid var(--cv-border-strong);
   /* grey ring; only the current entry turns green */
   box-shadow: none;
   z-index: 1;
@@ -1268,7 +1255,7 @@ main.wrap {
   bottom: -6px;
   /* bridge the 6px .cv-list grid gap so segments meet as one continuous line */
   width: 2px;
-  background: var(--border-strong);
+  background: var(--cv-border-strong);
   z-index: 0;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
@@ -1276,8 +1263,8 @@ main.wrap {
 
 /* First entry is the current role / newest project: green ring + fill marks "now" */
 .cv-list--timeline .cv-list-item:first-child::before {
-  background: #a9d5b8;
-  border-color: var(--accent);
+  background: var(--cv-now);
+  border-color: var(--cv-accent);
 }
 
 .cv-list--timeline .cv-list-item:first-child::after {
@@ -1290,20 +1277,20 @@ main.wrap {
   bottom: -2px;
   height: auto;
   background:
-    linear-gradient(var(--border-strong), var(--border-strong)) top left / 2px 16px no-repeat,
-    repeating-linear-gradient(to bottom, var(--border-strong) 0 2px, transparent 2px 5px) bottom left / 2px calc(100% - 24px) no-repeat;
+    linear-gradient(var(--cv-border-strong), var(--cv-border-strong)) top left / 2px 16px no-repeat,
+    repeating-linear-gradient(to bottom, var(--cv-border-strong) 0 2px, transparent 2px 5px) bottom left / 2px calc(100% - 24px) no-repeat;
 }
 
 /* Single-entry list: no solid stub above, dotted tail only below the dot. */
 .cv-list--timeline .cv-list-item:first-child:last-child::after {
   top: 16px;
   background:
-    repeating-linear-gradient(to bottom, var(--border-strong) 0 2px, transparent 2px 5px) top left / 2px 100% no-repeat;
+    repeating-linear-gradient(to bottom, var(--cv-border-strong) 0 2px, transparent 2px 5px) top left / 2px 100% no-repeat;
 }
 
 /* Right sidebar (skills, education). Sidebar below main on narrow sheets. */
 .cv-side {
-  border-left: 1px solid var(--border);
+  border-left: 1px solid var(--cv-border);
   padding-left: 12px;
   min-width: 0;
 }
@@ -1311,7 +1298,7 @@ main.wrap {
 @media screen and (max-width: 959px) {
   .cv-side {
     border-left: none;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--cv-border);
     padding-left: 0;
     padding-top: 18px;
   }
@@ -1320,7 +1307,7 @@ main.wrap {
 .skill-group {
   padding: 0 0 10px;
   margin: 0 0 10px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--cv-border);
 }
 
 .skill-label {
@@ -1328,7 +1315,7 @@ main.wrap {
   font-weight: 700;
   letter-spacing: .02em;
   text-transform: uppercase;
-  color: var(--fg);
+  color: var(--cv-ink);
   margin: 0 0 2px;
 }
 
@@ -1340,11 +1327,11 @@ main.wrap {
 
 .skill-pills span {
   font-size: .8rem;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  background: var(--cv-surface);
+  border: 1px solid var(--cv-border);
   padding: 0px 6px 2px 6px;
   border-radius: 6px;
-  color: var(--muted);
+  color: var(--cv-muted);
 }
 
 /* Compact education list: degree + years on one row, one telling line below */
@@ -1354,7 +1341,7 @@ main.wrap {
   margin: 0 0 4px;
   display: grid;
   gap: 6px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--cv-border);
 }
 
 /* No trailing divider after the last sidebar module */
@@ -1387,14 +1374,14 @@ main.wrap {
 .edu-what {
   margin: 0;
   font-size: 0.8rem;
-  color: var(--fg);
+  color: var(--cv-ink);
 }
 
 .edu-detail {
   margin: 1px 0 0;
   font-size: .82rem;
   font-weight: 400;
-  color: var(--muted);
+  color: var(--cv-muted);
   line-height: 1.35;
 }
 
@@ -1526,7 +1513,7 @@ footer .doc {
     display: none !important;
   }
   body {
-    background: #fff;
+    background: var(--white);
   }
   .wrap, main.wrap:has(> .cv-paper) {
     max-width: none;
@@ -1538,7 +1525,7 @@ footer .doc {
     border: 0 !important;
     outline: none !important;
     border-radius: 0;
-    background: #fff;
+    background: var(--white);
     /* the sheet edge is a screen affordance: on paper @page margin is the edge */
     width: auto;
     min-height: auto;
@@ -1573,7 +1560,7 @@ footer .doc {
     top: 0;
     bottom: 0;
     left: 67.6%;
-    border-left: 1px solid var(--border);
+    border-left: 1px solid var(--cv-border);
   }
   .cv-layout::after {
     content: "";

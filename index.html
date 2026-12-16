@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Anders Skaarup Johansen — Computer Vision Researcher and Hobbyist Tinkerer</title>
+<title>OldManAnders - About</title>
 <meta name="description" content="Anders Skaarup Johansen, Postdoc at Aalborg University and the National Center for AI in Society. Computer vision outside the lab, long-term field deployments, and evaluation that measures degradation.">
 <link rel="icon" type="image/png" href="assets/img/frog-icon.png">
 
@@ -19,7 +19,6 @@
 
 <header class="site">
   <div class="doc bar">
-    <a class="monogram" href="index.html" aria-label="ASJ — home">ASJ</a>
     <nav class="contents" aria-label="Sheets">
       <a class="sheet" href="index.html" aria-current="page">About</a>
       <a class="sheet" href="cv.html">CV</a>
@@ -38,7 +37,7 @@
       </div>
     </div>
 
-    <p class="role">Postdoc · Aalborg University <i>(AAU)</i> · National Center for AI in Society <i>(CAISA)</i></p>
+    <p class="role">Postdoc @ Aalborg University <i>(AAU)</i> & National Center for AI in Society <i>(CAISA)</i></p>
 
     <p class="masthead-meta">
       <span>Aalborg, DK</span>
@@ -47,7 +46,7 @@
     </p>
 
     <p class="lede">
-      I'm a computer vision researcher and a hobbyist tinkerer, who likes to figure out how things work and then use that knowledge to build something new. My research has focused on how state-of-the-art computer vision systems perform outside the lab, where the input is noisy and full of artefacts. Working out what signal can be captured from that data, and what changes would help isolate it, has led me to long-term deployments of vision systems in the wild and to evaluation methods that measure how well a system aligns with human values. I care more about whether a system works as intended when conditions change than about a small gain on a benchmark.
+      I'm a computer vision researcher and a hobbyist tinkerer, who likes to figure out how things work, take it apart and then try to build something new from it. So far, my research has focused on how state-of-the-art computer vision systems perform robustly outside the lab, where data is noisy and full of artefacts. Trying to understand what signal ML models capture from the data, and if it is even congruent with the task at hand, has led me to long-term deployments of vision systems in the wild. Down the line that turned into questioning evaluation practices and how the resulting metrics align with human values.
     </p>
 
     <figure class="masthead-figure">
@@ -64,12 +63,12 @@
   <!-- ===================== 01 My Work ===================== -->
   <section class="section" aria-labelledby="work">
     <p class="rail"><b>Research</b></p>
-    <h2 id="work">What I work on</h2>
+    <h2 id="work">What I am currently working on</h2>
     <article class="strand">
       <div class="strand-text">
-        <h3>Computing 'responsible AI'</h3>
+        <h3>Computing 'Responsible AI'</h3>
         <p>
-          Most of my postdoc work has been on the Responsible AI for Value Creation (REPAI) project, developing robust thermal object-detection algorithms for long-term harbourfront deployments. The project also included an eldercare track, which became AI literacy courses and workshops for care staff. At CAISA my work moved up a level, to evaluation practice and performance assessment, and I contribute as a national expert to the technical standards supporting the AI Act (JTC 21).
+          Most of my postdoc research has been on trying to quantitfy how "Responsible AI" is measured. Initially, i focused on developing robust thermal object-detection algorithms for long-term harbourfront deployments and investigating how privacy and moral considerations affect model performance. Then as more and more actual discussions about this topic revolved around what AI good at and what it is not, the focus shifted more towards translation of normative topics to computatble metrics. I then joined CAISA, where my focus took on a wider-angle lense which looked more into to evaluation practice and performance assessment in accordance with societal values. Meanwhile i was lured into the world of Standardization where I contribute as a national expert to the technical standards supporting the AI Act (JTC 21).
         </p>
         <p class="links">
           <a href="https://caisa.dk/en" target="_blank" rel="noopener">CAISA</a>
@@ -82,7 +81,7 @@
       <div class="figures">
         <figure class="single">
           <img src="assets/img/rect1.png" alt="A mock Python snippet: a Model is wrapped with Responsible.wrap(), made responsible, then passed to Deploy()." loading="lazy" width="913" height="389">
-          <figcaption><span class="fign">A hopeful solution to the problem of developing responsible AI</span> An intentionally oversimplified interface: a model is wrapped, made responsible, and deployed. It suggests the information a system should report about its context and intended purpose, and why a wrapper cannot supply it.<br><i>Note: a simple python package will never solve this</i></figcaption>
+          <figcaption><span class="fign">A wishful solution to the problem of developing responsible AI</span> An intentionally oversimplified interface: a model is wrapped, made responsible, and deployed. Until the implementation becomes this easy, responsible AI assesment will remain a vague and opaque process.<br><i>Note: a simple python package will never solve this, but one can dream.</i></figcaption>
         </figure>
       </div>
 
@@ -90,7 +89,7 @@
     <article class="strand">
       <div class="strand-text">
         <h3>Long-term image acquisition in marine environments</h3>
-        <p>I develop the hardware and software stack for continuous capture of high-resolution images of laser-engraved steel, tracking the growth patterns of biofouling. Operational robustness is the primary focus: losing power, or the connection between hardware and server, must not collapse the data-acquisition loop. 100% uptime is a dream in hazardous environments, but effective recovery and careful processing and storage limit the damage from corruption or disruption.
+        <p>I develop the hardware and software stack for continuous capture of high-resolution images of laser-engraved steel, tracking the growth patterns of biofouling. Operational robustness is the primary focus for this work. Just because someone trips on a cable, doesn't mean we need to lose hours/days/weeks of data to recovery. Ofcourse, 100% uptime is a dream in hazardous environments, but effective recovery and careful processing and storage limit the damage from corruption or disruption is getting us really far. At the same time, we are collecting some really interesting and unique data for marine vision research.
         </p>
         <p class="links">
           <a href="https://lotus-pto.eu/" target="_blank" rel="noopener">LOTUS-PTO Project</a>
@@ -114,7 +113,7 @@
     <article class="strand">
       <div class="strand-text">
         <h3>Evaluation of long-term thermal drift</h3>
-        <p>Part of this work goes into organising challenges, competitions and benchmarks on long-term thermal imaging: ChaLearn LAP and RTIOD on Codabench, both run on the LTDv2 dataset. ChaLearn LAP evaluated general performance with a monthly evaluator, while RTIOD ranked models on month-to-month consistency. The goal throughout is the same: to promote work on robustness that can handle the drastic changes in visual appearance over time. When an image effectively inverts overnight, slowly and gradually, fitting to a mean representation of an object is no longer an option.
+        <p>A large part of my PhD focused on trying to train robust thermal object detection models for static environments, trying to figure out how to steer the training towards an optimum which was robust to seasonal changes. While it is less hands-on, that spirit continues by organizing competitions and benchmarks on our long-term thermal imaging dataset (LTD and LTDv2). The ChaLearn LAP competition evaluated general performance with a monthly evaluator, while RTIOD ranked models on month-to-month consistency. Both competitions aimed at promoting work on robustness to short-term and long-term visual appearance changes of thermal imagery. Naively training methods on images which effectively inverts overnight, in addition to slowly and gradually across seasons, achieving good accuracy for the most common representation is not sufficient.
         </p>
       </div>
 
@@ -134,8 +133,8 @@
   <section class="section" aria-labelledby="data">
     <p class="rail"><b>Data</b></p>
 
-    <h2 id="data">Datasets and benchmarks</h2>
-    <p class="section-intro">Long-term data, released so that degradation gets measured rather than assumed.</p>
+    <h2 id="data">Datasets and Benchmarks</h2>
+    <p class="section-intro">Dataset contributions that i am a part of.</p>
 
     <ul class="ruled section-list">
       <li>
@@ -165,8 +164,8 @@
   <section class="section" aria-labelledby="off">
     <p class="rail"><b>After hours</b></p>
 
-    <h2 id="off">Interests and hobbies</h2>
-    <p class="section-intro">Sometimes it is good to work on something practical, with a direct effect on my own life.</p>
+    <h2 id="off">Interests and Hobbies</h2>
+    <p class="section-intro">Sometimes i need to unwind from academia and just make something that directly impacts my life.</p>
 
     <ul class="ruled ruled--stacked section-list">
       <li><b class="name">3D printing</b><span class="note">Functional prints, tools and an unhealthy Gridfinity obsession.</span></li>
