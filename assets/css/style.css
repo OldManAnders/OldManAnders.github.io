@@ -54,24 +54,30 @@
 }
 
 :root {
-  /* Site palette: warm paper, CV green, ink type */
-  --paper: #f6f3ec;
-  --paper-2: #efeade;
-  --ink: #1b1f23;
-  --muted: #5d615c;
-  --rule: #d9d3c4;
-  --rule-strong: #b9b2a1;
-  --green: #2f6b4f;
+  /* Site palette: Moss & Vellum — earthy papers, deep moss primary,
+     sage secondary tint, green-black ink. */
+  --paper: #f2ecdd;
+  --paper-2: #eae2cf;
+  --paper-3: #e0d6be;
+  --ink: #1c211c;
+  --muted: #5c6157;
+  --rule: #d5cab2;
+  --rule-strong: #b0a588;
+  --green: #38603f;
+  --accent-2: #d9e2cc;
+  --accent-2-strong: #9fb58c;
   --white: #ffffff;
-  --selection: #e3e8dd;
+  --selection: #d6e1c8;
   --shadow-dialog: 0 18px 50px rgba(0,0,0,.45);
   --backdrop: rgba(0,0,0,.55);
   --shadow-sheet: 0 1px 3px rgba(0,0,0,.25);
 
-  /* CV tokens: sections 7-8.5 (pop-ups, CV sheet, split sheets). */
-  --cv-ink: var(--ink);
+  /* CV tokens: sections 7-8.5 (pop-ups, CV sheet, split sheets).
+     Pinned to the original paper-and-green values so the site palette
+     never shifts the CV sheet or its dialogs. */
+  --cv-ink: #1b1f23;
   --cv-muted: #59636e;
-  --cv-accent: var(--green);
+  --cv-accent: #2f6b4f;
   --cv-border: #d5d9de;
   --cv-border-strong: #9aa4ad;
   --cv-surface: #f3f4f6;
@@ -256,17 +262,19 @@ footer .doc::after { right: 0; top: 0; }
   letter-spacing: .11em;
   text-transform: uppercase;
   color: var(--muted);
-  padding-bottom: 2px;
+  padding: 2px 7px 3px;
   border-bottom: 2px solid transparent;
 }
 .sheet:hover {
   color: var(--ink);
+  background: var(--paper-2);
   border-bottom-color: var(--rule-strong);
   text-decoration: none;
 }
 .sheet[aria-current="page"] {
   color: var(--ink);
   font-weight: 500;
+  background: var(--accent-2);
   border-bottom-color: var(--green);
 }
 
@@ -315,7 +323,8 @@ footer .doc::after { right: 0; top: 0; }
   flex-wrap: wrap;
   gap: 3px 18px;
   margin: 0;
-  padding: 9px 0;
+  padding: 9px 12px;
+  background: var(--paper-2);
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
   font-family: var(--mono);
@@ -369,7 +378,7 @@ footer .doc::after { right: 0; top: 0; }
   margin: 0 0 8px;
 }
 .rail b {
-  font-weight: 600;
+  font-weight: 500;
   color: var(--green);
   margin-right: .8em;
 }
@@ -1078,8 +1087,9 @@ main.wrap {
   margin: 0;
 }
 
-/* Faint divider between main sections, mirroring the sidebar modules.
-   Tight spacing so the screen sheet fits one A4 page like the print. */
+/* Faint divider after the intro, mirroring the sidebar modules; the CV
+   blocks have no rule. Tight spacing so the screen sheet fits one A4 page
+   like the print. */
 .cv-main > section {
   padding-bottom: 4px;
   margin-bottom: 4px;
@@ -1089,6 +1099,9 @@ main.wrap {
   border-bottom: 0;
   margin-bottom: 0;
   padding-bottom: 0;
+}
+.cv-main > .cv-block {
+  border-bottom: 0;
 }
 
 /* Entry lists: plain by default (Recent Projects). Add .cv-list--timeline
@@ -1329,7 +1342,7 @@ main.wrap {
   font-size: .8rem;
   background: var(--cv-surface);
   border: 1px solid var(--cv-border);
-  padding: 0px 6px 2px 6px;
+  padding: 0px 4px 2px 4px;
   border-radius: 6px;
   color: var(--cv-muted);
 }
