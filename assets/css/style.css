@@ -1052,8 +1052,7 @@ main.wrap {
 /* Banner: picture on the left, name + title + pills centred against it.
    The header sits on the sheet paper with a single moss rule. Negative side
    margins let the rule bleed through the sheet's side padding to both sheet
-   borders while the content keeps its padding position. Print sets --cv-pad
-   to 0, keeping the rule within the @page margin. */
+   borders while the content keeps its padding position. */
 .cv-paper .cv-header {
   display: flex;
   gap: 14px;
@@ -1364,15 +1363,14 @@ main.wrap {
 }
 
 /* The sheet grows to fill the A4 floor so the side column wash and its rule
-   always run from the header rule to the sheet's bottom border. */
-@media screen {
-  .cv-paper {
-    display: flex;
-    flex-direction: column;
-  }
-  .cv-paper .cv-layout {
-    flex: 1 0 auto;
-  }
+   always run from the header rule to the sheet's bottom border. Applies to
+   print too: the printed sheet is the same A4 box as the on-screen one. */
+.cv-paper {
+  display: flex;
+  flex-direction: column;
+}
+.cv-paper .cv-layout {
+  flex: 1 0 auto;
 }
 .cv-paper .cv-side {
   position: relative;
@@ -1606,129 +1604,40 @@ footer .doc {
   color: var(--muted);
 }
 
-/* --------  10. Print overrides  identical to the screen, minus the interactivity   --------*/
+/* --------  10. Print  the on-screen CV sheet, minus the interactivity   --------*/
+/* The PDF/printed page IS the on-screen A4 sheet: @page margin 0 lets the
+   210 x 297 mm .cv-paper fill the physical page edge to edge, keeping its own
+   1 cm padding, background, rules, colours and two-column layout unchanged. */
 @media print {
   @page {
     size: A4;
-    /* Symmetric 1cm: this is the same as the sheet's screen padding, so the
-       printed content box is exactly the on-screen sheet's content box. */
-    margin: 1cm;
+    margin: 0;
   }
-  /* Hide chrome that is useless on paper */
-  header.site, .toolbar, .no-print, footer {
-    display: none !important;
+  /* Print background colours and borders exactly as on screen */
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
-  body {
-    background: var(--white);
-  }
-  .wrap, main.wrap:has(> .cv-paper) {
-    max-width: none;
-    padding: 0;
-  }
-  /* Drop the screen shadow, keep everything else: paper IS the sheet */
-  .cv-paper {
-    box-shadow: none !important;
-    border: 0 !important;
-    outline: none !important;
-    border-radius: 0;
-    background: var(--white);
-    /* the sheet edge is a screen affordance: on paper @page margin is the edge */
-    width: auto;
-    height: auto;
-    min-height: auto;
-    /* the A4 floor is a screen thing: on paper the page itself is the A4 */
-    /* @page margin replaces the sheet's own 1cm padding. */
-    padding: 0;
-    --cv-pad: 0;
-  }
-  /* Keep the two columns on paper. Floats instead of grid: browsers fragment
-     floats across pages, while a grid container even a hair taller than the
-     page is moved whole and leaves the header alone on page 1. */
-  .cv-layout {
-    display: block;
-    position: relative;
-  }
-  .cv-main {
-    float: left;
-    width: 67.6%;
-    padding-right: 6px;
-  }
-  .cv-side {
-    float: right;
-    width: 32.4%;
-    border: 0;
-    padding: 0 0 0 10px;
-    margin-top: 0;
-  }
-  .cv-paper .cv-side::before { display: none; }
-  /* A float is only as tall as its own content, so the sidebar's border-left
-     would stop short: draw the divider against the whole two-column block. */
-  .cv-layout::before {
-    content: "";
-    position: absolute;
-    top: -4px;
-    bottom: 0;
-    left: 67.6%;
-    border-left: 1px solid var(--cv-border);
-  }
-  .cv-layout::after {
-    content: "";
-    display: block;
-    clear: both;
-  }
-  /* Base screen styles already use the fit-to-one-page scale. Print tightens
-     the leading and spacing a little so the sheet still fits when the
-     browser or printer reserves extra room for its own header/footer. */
-  body {
-    line-height: 1.35;
-  }
-  h3 {
-    margin: 18px 0 8px;
-  }
-  /* Pop-ups are on-screen only: paper keeps the one-page summary */
+  /* Hide chrome that is not part of the sheet */
+  header.site, .toolbar, .no-print, footer,
   dialog.modal, .cv-entry-hit {
     display: none !important;
   }
-  /* Screen timeline already uses inside dots + per-item line with exact
-     color adjust, so print needs no redraw — identical rendering. */
-
+  .wrap, main.wrap:has(> .cv-paper) {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  /* Only the screen drop shadow goes; the sheet geometry stays identical. */
+  .cv-paper {
+    margin: 0;
+    box-shadow: none !important;
+  }
   /* Split sheets: each one starts on its own physical page */
   .cv-paper + .cv-paper {
     margin-top: 0;
     break-before: page;
     page-break-before: always;
-  }
-
-  /* Print-fit headroom: the first sheet must keep its header and body on the
-     same page even when the browser prints with its own header/footer or a
-     larger margin. These trims buy ~8 mm without touching screen styles. */
-  .cv-paper .cv-header {
-    /* Belt and braces: a screen breakpoint must never stack the portrait
-       above the name on paper. */
-    flex-direction: row;
-    align-items: center;
-    margin-bottom: 4px;
-    border-bottom-color: var(--cv-border);
-  }
-  .cv-paper .cv-header h1 {
-    line-height: 1.15;
-  }
-  .cv-paper .cv-avatar {
-    border: 1px solid var(--cv-ink);
-    border-radius: 8px;
-    box-shadow: none;
-  }
-  .cv-paper .skill-pills span {
-    background: var(--white);
-    box-shadow: none;
-  }
-  .cv-main > section {
-    padding-bottom: 2px;
-    margin-bottom: 2px;
-  }
-  .cv-intro,
-  .cv-entry-preview {
-    line-height: 1.3;
   }
 }
 
