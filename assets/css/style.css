@@ -754,7 +754,7 @@ footer .doc::after { right: 0; top: 0; }
   padding: 6px 10px;
   border: 1px solid var(--rule-strong);
   border-radius: 2px;
-  background: none;
+  background: var(--paper-2);
   box-shadow: none;
   color: var(--ink);
   cursor: pointer;
@@ -767,9 +767,7 @@ footer .doc::after { right: 0; top: 0; }
 
 .toolbar button:hover,
 .toolbar a:hover {
-  background: var(--paper-2);
-  border-color: var(--green);
-  color: var(--green);
+  background: var(--accent-2);
   text-decoration: none;
 }
 
