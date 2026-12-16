@@ -70,19 +70,23 @@
   --selection: #d6e1c8;
   --shadow-dialog: 0 18px 50px rgba(0,0,0,.45);
   --backdrop: rgba(0,0,0,.55);
-  --shadow-sheet: 0 1px 3px rgba(0,0,0,.25);
+  --shadow-sheet:
+    inset 0 3px 0 var(--green),
+    0 1px 0 rgba(28,33,28,.06),
+    0 16px 32px -20px rgba(28,33,28,.5);
 
   /* CV tokens: sections 7-8.5 (pop-ups, CV sheet, split sheets).
-     Pinned to the original paper-and-green values so the site palette
-     never shifts the CV sheet or its dialogs. */
-  --cv-ink: #1b1f23;
-  --cv-muted: #59636e;
-  --cv-accent: #2f6b4f;
-  --cv-border: #d5d9de;
-  --cv-border-strong: #9aa4ad;
-  --cv-surface: #f3f4f6;
-  --cv-card: var(--white);
-  --cv-now: #a9d5b8;
+     Moss & Vellum palette to match the site chrome. */
+  --cv-ink: var(--ink);
+  --cv-muted: var(--muted);
+  --cv-accent: var(--green);
+  --cv-border: var(--rule);
+  --cv-border-strong: var(--rule-strong);
+  --cv-surface: var(--paper-2);
+  --cv-card: #fbf7ee;
+  --cv-now: var(--accent-2-strong);
+  --cv-band: #e5ead7;
+  --cv-side-bg: #f3eee3;
 
   --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
@@ -727,6 +731,15 @@ footer .doc::after { right: 0; top: 0; }
   font-size: .78rem;
 }
 
+.cv-role {
+  margin: 3px 0 2px;
+  font-size: .86rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: .01em;
+  color: var(--green);
+}
+
 .cv-contact .pill {
   display: inline-flex;
   align-items: center;
@@ -735,6 +748,19 @@ footer .doc::after { right: 0; top: 0; }
   gap: 5px;
   white-space: nowrap;
   flex: 0 0 auto;
+  color: var(--green);
+}
+
+.cv-contact .pill a {
+  color: var(--cv-ink);
+  border-bottom: 1px solid var(--rule);
+  transition: color .15s, border-color .15s;
+}
+
+.cv-contact .pill a:hover {
+  color: var(--green);
+  border-bottom-color: var(--green);
+  text-decoration: none;
 }
 
 /* CV action row above the sheet: datasheet chrome, not filled buttons */
@@ -808,20 +834,23 @@ dialog.modal::backdrop {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  margin-bottom: 10px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--cv-border);
+  margin: -18px -20px 12px;
+  padding: 14px 20px 10px;
+  background: var(--cv-band);
+  border-bottom: 1px solid var(--cv-border-strong);
+  border-radius: 11px 11px 0 0;
 }
 
 .modal-head h3 {
   margin: 0;
-  font-size: 1rem;
+  font-family: Georgia, 'Source Serif 4', serif;
+  font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.3;
   border: 0;
   padding: 0;
   letter-spacing: -0.01em;
-  color: var(--cv-ink);
+  color: var(--green);
 }
 
 .modal-close {
@@ -832,8 +861,8 @@ dialog.modal::backdrop {
   display: grid;
   place-items: center;
   border-radius: 8px;
-  border: 1px solid var(--cv-border);
-  background: var(--cv-surface);
+  border: 1px solid var(--rule);
+  background: var(--cv-card);
   color: var(--cv-muted);
   font: inherit;
   font-size: 1.1rem;
@@ -870,6 +899,7 @@ dialog.modal::backdrop {
   font-size: 1.0rem;
   letter-spacing: -0.01em;
   font-weight: 750;
+  color: var(--green);
 }
 
 .cv-list--timeline .cv-entry-title {
@@ -977,29 +1007,36 @@ dialog.modal::backdrop {
 }
 
 .details-links a:hover {
-  border-color: var(--cv-border-strong);
+  background: var(--cv-band);
+  border-color: var(--rule-strong);
   text-decoration: none;
 }
 
 /* --------  8. CV paper  the bordered "sheet" with two-column layout   --------*/
-/* The sheet and its pop-ups use the --cv-* tokens from :root; site chrome
-   outside them keeps the warm paper palette. */
+/* The sheet and its pop-ups use the --cv-* tokens from :root (Moss & Vellum). */
 .cv-paper {
   --cv-pad: 1cm;
   /* sheet padding; the left-margin hint is placed relative to it */
   color: var(--cv-ink);
   background: var(--cv-card);
-  border: 1px solid var(--cv-border-strong);
+  border: 1px solid var(--rule-strong);
   border-radius: 0;
   width: 210mm;
   /* Full A4 when there is room; fluid full-width when there isn't. */
   max-width: 100%;
   margin: 0 auto;
-  min-height: 297mm;
-  /* A4 tall: the sheet always fills a page, and grows if the content needs more */
+  height: 297mm;
+  /* Exact A4: 210 x 297 mm, never taller than one sheet of paper */
+  line-height: 1.35;
   padding: var(--cv-pad);
   box-shadow: var(--shadow-sheet);
   position: relative;
+}
+
+/* Pop-ups echo the sheet. */
+.cv-paper dialog.modal {
+  border-color: var(--rule-strong);
+  box-shadow: 0 20px 48px rgba(28,33,28,.4);
 }
 
 /* Let the column holding the sheet grow to A4 + gutters (falls back to --max).
@@ -1012,15 +1049,19 @@ main.wrap {
   padding-top: 0.5em;
 }
 
-/* Banner: picture on the left, name + title + pills centred against it */
+/* Banner: picture on the left, name + title + pills centred against it.
+   The header sits on the sheet paper with a single moss rule. Negative side
+   margins let the rule bleed through the sheet's side padding to both sheet
+   borders while the content keeps its padding position. Print sets --cv-pad
+   to 0, keeping the rule within the @page margin. */
 .cv-paper .cv-header {
   display: flex;
   gap: 14px;
   align-items: center;
-  padding: 0 0 6px;
+  padding: 0 var(--cv-pad) 6px;
   /* the sheet's 1cm padding is the only top/side margin */
-  margin-bottom: 8px;
-  border-bottom: 1px solid var(--cv-border);
+  margin: 0 calc(var(--cv-pad) * -1) 4px;
+  border-bottom: 1px solid var(--green);
 }
 
 .cv-header-main {
@@ -1046,6 +1087,10 @@ main.wrap {
   width: 100px;
   height: 100px;
   align-self: flex-start;
+  border: 2px solid var(--cv-card);
+  border-radius: 6px;
+  background: var(--paper-3);
+  box-shadow: 0 0 0 1px var(--rule-strong), 0 3px 8px rgba(28,33,28,.16);
 }
 
 /* Screen-only: printing must never pick up the phone layout. Firefox's A4
@@ -1083,14 +1128,20 @@ main.wrap {
 
 .cv-main h2 {
   margin: 0;
+  font-family: Georgia, 'Source Serif 4', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--cv-ink);
 }
 
 /* Faint divider after the intro, mirroring the sidebar modules; the CV
    blocks have no rule. Tight spacing so the screen sheet fits one A4 page
    like the print. */
 .cv-main > section {
-  padding-bottom: 4px;
-  margin-bottom: 4px;
+  padding-bottom: 2px;
+  margin-bottom: 2px;
   border-bottom: 1px solid var(--cv-border);
 }
 .cv-main > section:last-child {
@@ -1130,8 +1181,14 @@ main.wrap {
   cursor: pointer;
 }
 
+/* Hover: sage wash instead of a flat grey row; entries without timeline
+   padding get a 4px halo so the tint has breathing room. */
 .cv-list-item:has(.cv-entry-hit):hover {
-  background: var(--cv-surface);
+  background: var(--accent-2);
+}
+.cv-list:not(.cv-list--timeline) .cv-list-item:has(.cv-entry-hit):hover {
+  border-radius: 3px;
+  box-shadow: 0 0 0 4px var(--accent-2);
 }
 
 /* Margin note for the pop-ups: sits in the left margin, vertically centered on
@@ -1203,7 +1260,7 @@ main.wrap {
   font-size: 0.82rem;
   color: var(--cv-ink);
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.3;
   display: -webkit-box;
   -webkit-line-clamp: 5;
   -webkit-box-orient: vertical;
@@ -1230,7 +1287,7 @@ main.wrap {
   color: var(--cv-ink);
   font-size: .82rem;
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
 .cv-scholar {
@@ -1299,11 +1356,48 @@ main.wrap {
     repeating-linear-gradient(to bottom, var(--cv-border-strong) 0 2px, transparent 2px 5px) top left / 2px 100% no-repeat;
 }
 
-/* Right sidebar (skills, education). Sidebar below main on narrow sheets. */
+/* Right sidebar (skills, education). Sidebar below main on narrow sheets.
+   13px = the 12px gutter plus the 1px rule drawn by ::before on screen. */
 .cv-side {
-  border-left: 1px solid var(--cv-border);
-  padding-left: 12px;
+  padding-left: 13px;
   min-width: 0;
+}
+
+/* The sheet grows to fill the A4 floor so the side column wash and its rule
+   always run from the header rule to the sheet's bottom border. */
+@media screen {
+  .cv-paper {
+    display: flex;
+    flex-direction: column;
+  }
+  .cv-paper .cv-layout {
+    flex: 1 0 auto;
+  }
+}
+.cv-paper .cv-side {
+  position: relative;
+  z-index: 0;
+}
+.cv-paper .cv-side::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -4px;  /* header margin-bottom: start at the rule under the header */
+  bottom: calc(var(--cv-pad) * -1);  /* end at the sheet's bottom edge */
+  left: 0;
+  right: calc(var(--cv-pad) * -1);
+  background: var(--cv-side-bg);
+  border-left: 1px solid var(--cv-border);
+}
+/* Stacked sheets (below 960px) have no side column to tint or rule. The
+   single-column layout needs more height than one A4 page, so the sheet is
+   allowed to grow only at that narrow breakpoint. */
+@media screen and (max-width: 959px) {
+  .cv-paper {
+    height: auto;
+    min-height: 297mm;
+  }
+  .cv-paper .cv-side::before { display: none; }
 }
 
 @media screen and (max-width: 959px) {
@@ -1322,11 +1416,11 @@ main.wrap {
 }
 
 .skill-label {
-  font-size: .88rem;
+  font-size: .78rem;
   font-weight: 700;
-  letter-spacing: .02em;
+  letter-spacing: .055em;
   text-transform: uppercase;
-  color: var(--cv-ink);
+  color: var(--green);
   margin: 0 0 2px;
 }
 
@@ -1338,11 +1432,12 @@ main.wrap {
 
 .skill-pills span {
   font-size: .8rem;
-  background: var(--cv-surface);
-  border: 1px solid var(--cv-border);
+  background: var(--cv-card);
+  border: 1px solid var(--rule);
   padding: 0px 4px 2px 4px;
-  border-radius: 6px;
-  color: var(--cv-muted);
+  border-radius: 4px;
+  color: var(--cv-ink);
+  box-shadow: 0 1px 0 rgba(28,33,28,.06);
 }
 
 /* Compact education list: degree + years on one row, one telling line below */
@@ -1539,10 +1634,12 @@ footer .doc {
     background: var(--white);
     /* the sheet edge is a screen affordance: on paper @page margin is the edge */
     width: auto;
+    height: auto;
     min-height: auto;
     /* the A4 floor is a screen thing: on paper the page itself is the A4 */
     /* @page margin replaces the sheet's own 1cm padding. */
     padding: 0;
+    --cv-pad: 0;
   }
   /* Keep the two columns on paper. Floats instead of grid: browsers fragment
      floats across pages, while a grid container even a hair taller than the
@@ -1563,12 +1660,13 @@ footer .doc {
     padding: 0 0 0 10px;
     margin-top: 0;
   }
+  .cv-paper .cv-side::before { display: none; }
   /* A float is only as tall as its own content, so the sidebar's border-left
      would stop short: draw the divider against the whole two-column block. */
   .cv-layout::before {
     content: "";
     position: absolute;
-    top: 0;
+    top: -4px;
     bottom: 0;
     left: 67.6%;
     border-left: 1px solid var(--cv-border);
@@ -1610,9 +1708,19 @@ footer .doc {
     flex-direction: row;
     align-items: center;
     margin-bottom: 4px;
+    border-bottom-color: var(--cv-border);
   }
   .cv-paper .cv-header h1 {
     line-height: 1.15;
+  }
+  .cv-paper .cv-avatar {
+    border: 1px solid var(--cv-ink);
+    border-radius: 8px;
+    box-shadow: none;
+  }
+  .cv-paper .skill-pills span {
+    background: var(--white);
+    box-shadow: none;
   }
   .cv-main > section {
     padding-bottom: 2px;
@@ -1623,3 +1731,4 @@ footer .doc {
     line-height: 1.3;
   }
 }
+
